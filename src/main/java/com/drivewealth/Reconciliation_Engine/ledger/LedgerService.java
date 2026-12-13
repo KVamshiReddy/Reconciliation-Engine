@@ -1,6 +1,6 @@
 package com.drivewealth.Reconciliation_Engine.ledger;
 
-import com.drivewealth.Reconciliation_Engine.kafka.TradeEvent;
+import com.drivewealth.Reconciliation_Engine.trade.TradeEvent;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
@@ -44,7 +44,7 @@ public class LedgerService {
                 .tradeDate(event.getTradeDate())
                 .build();
 
-        // Step 3 — Save to PostgreSQL
+        // Step 3 — Save to the embedded H2 ledger
         tradeRecordRepository.save(record);
 
         log.info("Trade saved to ledger: fillId={} symbol={} shares={} userId={}",

@@ -386,8 +386,7 @@
     <div class="topbar-right">
         <span class="pill"><span class="dot"></span>Live</span>
         <a class="pill" href="/swagger-ui.html" target="_blank">API docs</a>
-        <a class="pill" href="http://localhost:3000" target="_blank">Grafana</a>
-        <a class="pill" href="http://localhost:9090" target="_blank">Prometheus</a>
+        <a class="pill" href="/h2-console" target="_blank">DB console</a>
     </div>
 </div>
 
@@ -399,10 +398,6 @@
         <div>
             <div class="sidebar-section-label">Trade source</div>
             <div class="btn-stack">
-                <button class="btn btn-primary" onclick="placeAlpaca()">
-                    <svg class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 10 5 6 9 9 15 3"/><polyline points="11 3 15 3 15 7"/></svg>
-                    Place Alpaca orders
-                </button>
                 <button class="btn" onclick="simulate()">
                     <svg class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M8 5v6M5 8h6"/></svg>
                     Simulate 20 trades
@@ -531,11 +526,6 @@
         addLog(`${label} — ${e.message}`, 'err');
         return null;
       }
-    }
-
-    async function placeAlpaca() {
-      const d = await call('POST', '/api/alpaca/orders/place-all', 'Placing Alpaca orders');
-      if (d) addLog(`${d.length} orders placed — fills in ~30s`, 'ok');
     }
 
     async function simulate() {

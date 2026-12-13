@@ -1,6 +1,6 @@
 -- Internal ledger: every fractional trade at full precision
 CREATE TABLE trade_records (
-    id                BIGSERIAL,
+    id                BIGSERIAL PRIMARY KEY,
     fill_id           VARCHAR(100) NOT NULL,
     user_id           VARCHAR(100) NOT NULL,
     symbol            VARCHAR(20)  NOT NULL,
@@ -9,18 +9,10 @@ CREATE TABLE trade_records (
     notional          NUMERIC(18, 8) NOT NULL,
     trade_date        DATE NOT NULL,
     created_at        TIMESTAMP NOT NULL DEFAULT NOW(),
-    PRIMARY KEY (id, trade_date),
     UNIQUE (fill_id, trade_date)
-) PARTITION BY RANGE (trade_date);
-
--- Partitions for current month and next month
-CREATE TABLE trade_records_2026_06
-    PARTITION OF trade_records
-    FOR VALUES FROM ('2026-06-01') TO ('2026-07-01');
-
-CREATE TABLE trade_records_2026_07
-    PARTITION OF trade_records
-    FOR VALUES FROM ('2026-07-01') TO ('2026-08-01');
+);
+-- Note: the PostgreSQL version partitioned this table by trade_date. Embedded H2
+-- has no table partitioning, so the index below covers the date-scoped queries.
 
 -- Index for fast symbol + date lookups
 CREATE INDEX idx_trade_records_symbol_date

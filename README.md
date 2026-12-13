@@ -1,5 +1,18 @@
 # Real-Time Fractional Trade Reconciliation Engine
 
+> **`agentic-test` branch — fully local build.** This branch needs no Docker and no outside services:
+> Kafka is replaced by direct in-process calls, PostgreSQL by an embedded H2 database (saved to `./data/`),
+> and the Alpaca, Prometheus and Grafana integrations are removed. You only need **Java 21**. Then run:
+>
+> ```
+> ./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
+> ```
+>
+> Dashboard: http://localhost:8080 · API docs: http://localhost:8080/swagger-ui.html ·
+> DB console: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:file:./data/reconciliation`, user `sa`, no password).
+> Delete `./data/` to reset the database. The architecture notes below describe the original Kafka/PostgreSQL design.
+
+
 > A production-grade reconciliation system targeting the DriveWealth fractional share settlement problem — detecting, categorizing, and resolving position breaks between internal 8-decimal-precision ledger records and 2-decimal DTCC settlement data within the SEC-mandated T+1 window.
 
 **GitHub:** `https://github.com/KVamshiReddy/Reconciliation-Engine/` &nbsp;|&nbsp; **Stack:** Java 21 · Spring Boot 3.3 · Kafka · PostgreSQL 16 · Resilience4j · Micrometer
